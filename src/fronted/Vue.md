@@ -1,612 +1,59 @@
-# ES6新特性
+# Vue
 
->  打开VSCODE，创建html，通过`shift+!`快捷键可快速生成html5代码
+## 常用知识
 
+### 导入其它项目
 
-
-## VScode代码提示插件
-
-* Vue 2 snippets
-* VueHelper
-* Vue 3 Snippets
-
+1. 首先将别人的项目复制到对应的工作区
+2. 删除里面的node_modules文件夹
+3. 在终端中输入命令npm install 重新安装即可
+4. 安装完成后直接运行
 
 
-## let 和var
 
-```js
-    <script>
-        {
-            var a=1; 	//var声明的为全局作用域
-            let b=1;	//let声明的为局部作用域
-        }
-        console.log(a);
-        console.log(b);//会出现跨域错误: Uncaught ReferenceError: b is not defined
-    </script>
+###  动态获取后端请求地址
+
+> **在前端项目中，通常需要请求后端网关地址跳转不同的微服务中，而有些页面需要拿到请求后端的地址，我们如果在页面中写死url，网关地址一变，就需要把写死的url跟着变，所以可以在对应页面中，动态获取前端请求后端的url**
+
+![image-20230713105213613](./Vue_images/image-20230713105213613.png)
+
+![image-20230713105319988](./Vue_images/image-20230713105319988.png)
+
+>  **使用`process.env.VUE_APP_BASE_API`即可动态获取请求路径**
+
+
+
+
+
+### Vue项目打包
+
+1. 首先需要更改生产环境中的后端请求路径
+
+![image-20230719122724413](./Vue_images/image-20230719122724413.png)
+
+
+
+2. 执行打包
+
+> **dist就是打包后的文件，后期可以直接将该文件夹放入nginx的html文件夹中，启动nginx就可以访问**
+
+```bash
+ npm run build:prod
 ```
 
-![image-20230111190736237](Vue_images/image-20230111190736237.png)
+![image-20230719122821336](./Vue_images/image-20230719122821336.png)
 
+![image-20230719122949050](./Vue_images/image-20230719122949050.png)
 
 
-## const常量声明
 
-```js
-<script>
-        const PI=3.14;
-        PI=1; //对常量再次赋值会报错
-</script>
-```
 
-![image-20230111191514905](Vue_images/image-20230111191514905.png) 
 
+## Vue2
 
+### 环境搭建
 
-##  解构表达式
-
-> 对于之前获取数组的每个下标，需要通过arr[0]，arr[1]来获取，ES6提供了更简便的方法
-
-```js
- <script>
-        let arr=["eobard","thawne"];
-		//ES6之前：let a=arr[0],let b=arr[1]
-		
-        let [a,b]=arr;//ES6特性
-        console.log(a,b);
-    </script>
-```
-
-![image-20230111192103016](Vue_images/image-20230111192103016.png) 
-
-
-
-```js
- <script>     
-	const person = {
-        name: "jack",
-        age: 21,
-        language: ["java", "js", "css"]
-      };
-      
-	//之前的用法：
-    //   const name = person.name;
-    //   const age = person.age;
-    //   const language = person.language;
-
-
-//对象解构:
-    //将person对象的name解构出来赋值给abc变量
-    //将person对象的age解构出来赋值给age变量
-    //将person对象的language解构出来赋值给language变量
-       const { name: abc, age, language } = person;
-       console.log(abc, age, language)
-
-</script>
-```
-
-![image-20230111192809377](Vue_images/image-20230111192809377.png) 
-
-
-
-## 字符串(重点)
-
-> 通过`${变量名或方法}`即可获取之前的值，前提是字符串是` `` `
-
-```js
-<script>   
-    function fun() {
-        return "这是一个函数";
-    }
-
-    let name="eobard"
-    let age=20
-    
-    let info = `我是${name}，今年${age + 10}了, 我想说： ${fun()}`;
-    console.log(info);
-
-</script>
-```
-
-![image-20230111193756461](Vue_images/image-20230111193756461.png) 
-
-## lambda表达式
-
-> **lambda表达式写的方法不能获取到this指代的值，可用`对象.属性`获取到**
-
-```JS
-<script>
-    //声明一个方法
-    var output=params=>console.log(params);
-    //调用方法
-    output("hello world")
-
-    //声明一个方法
-    var sum=(a,b)=>{
-        return a+b
-    };
-    //调用方法
-    console.log(sum(10,20));
-
-</script>
-```
-
-![image-20230111194437304](Vue_images/image-20230111194437304.png) 
-
-
-
-### lambda+解构表达式(重点)
-
-```js
-<script>		
-		//lambda表达式+解构
-        //将传入的对象解构出name属性并输出
-        var output = ({name}) => console.log("hello," +name);
-        output(person);
-</script>
-```
-
-![image-20230111195039822](Vue_images/image-20230111195039822.png) 
-
-
-
-## 对象优化
-
-###  声明对象
-
-```js
-// 声明对象简写
-const age = 23
-const name = "张三"
-
-//若对象的属性k和对应的v的变量名一样,则可以省略k:v形式,直接输入v
-const person2 = { age, name }//声明对象简写
-console.log(person2);
-```
-
-![image-20230112100219820](Vue_images/image-20230112100219820.png) 
-
-###  深拷贝：复制对象
-
-```js
-const target = { a: 1 };
-const source1 = { b: 2 };
-const source2 = { c: 3 };
-
-//将source1和source2的对象信息复制给target对象
-Object.assign(target, source1, source2);//{a:1,b:2,c:3}
-
-
-//  拷贝对象（深拷贝）
-let p1 = { name: "Amy", age: 15 }
-let someone = { ...p1 }
-console.log(someone)  	//{name: "Amy", age: 15}
-```
-
-![image-20230112094628165](Vue_images/image-20230112094628165.png) 
-
-![image-20230112100442475](Vue_images/image-20230112100442475.png) 
-
-### 对象的函数定义
-
-```js
-let person3 = {
-    name: "jack",
-    //lambda表达式函数中this不能使用，只能用对象.属性
-    eat2: food => console.log(person3.name + "在吃" + food),
-
-    //函数的简单定义（重点）
-    eat3(food) {
-        console.log(this.name + "在吃" + food);
-    }
-};
-person3.eat2("b");
-person3.eat3("c");
-```
-
-![image-20230112095925704](Vue_images/image-20230112095925704.png) 
-
-
-
-## map、reduce
-
-```JS
-let arr = ['1', '20', '-5', '3'];
-
-//将arr的每个数据都*2
-arr=arr.map(item=>item*2);//map中可传入lambda表达式
-console.log(arr);
-```
-
-![image-20230112101153722](Vue_images/image-20230112101153722.png) 
-
-
-
-```js
-    /**
-    *   reduce形参
-            1、previousValue （上一次调用回调返回的值，或者是提供的初始值（initialValue））
-            2、currentValue （数组中当前被处理的元素）
-            3、index （当前元素在数组中的索引）
-            4、array （调用 reduce 的数组）
-    */
-   
-   let res=arr.reduce((pre,curr)=>{
-        console.log("上一次处理后："+pre);
-        console.log("当前正在处理："+curr);
-        return pre + curr;
-   })
-
-   console.log(res);
-```
-
-![image-20230112101933772](Vue_images/image-20230112101933772.png) 
-
-
-
-## promise异步编排
-
-> **Promise内部类似于生产者executor，最多只能真正生效一次：`要么调用 resolve，要么调用 reject`**
->
-> * 调用`resolve(返回的数据)` → Promise变成**成功 (fulfilled)**
->
-> * 调用`reject(错误)` → Promise 变成**失败 (rejected)**
->
-> ![image-20260821105609395](Vue_images/image-20260821105609395.png)
-
-```js
-new Promise(resolve => resolve("done")) //返回done字符串
-
-new Promise((resolve, reject) => {
-      resolve("done");	//返回done字符串
-  	  reject(new Error("…")); // ❌完全无效，状态已经定死，忽略
-});
-
-new Promise((resolve,reject)=>{
-  reject(new Error('出错')); // ✔生效：状态变成失败
-  resolve(666);             // ❌无效，改不了
-})
-
-
-new Promise((resolve, reject) => {
-    setTimeout(()=>{
-        resolve("成功")
-    },1000)
-
-    reject("出错") // ❗这行是同步代码，立刻执行！比定时器快得多，所以最终状态变为rejected 
-})
-```
-
-
-
-### .then
-
->  **`then`方法内部返回的值会作为全新Promise对象（即永远会返回一个新的Promise对象，实现无限套娃）的resolve值，交给下一个then，因为`then`默认只接收 resolve，失败会交给`catch`**
->
-> * return **普通值**：下一个 then立刻拿到这个值执行
-> * return **Promise 对象**：链条会等待这个异步做完，再跑下一个 then
-
-```js
-new Promise(resolve => resolve(1))//当前Promise的resolve返回1
-.then(v => v + 1)   // 生成新的promise的resolve返回2
-.then(v => console.log(v)); // 生成新的promise的resolve返回undefined，因为没有返回新的数据
-```
-
-
-
-### .catch
-
-> **catch只捕获 Promise 走向 rejected状态**
-
-```js
-new Promise((resolve,reject)=>{
-  reject(new Error("出错啦"))
-}).catch(err=>{
-  console.log(err)
-})
-
-new Promise(resolve => resolve(1))  // 返回新的Promise，不会进入catch
-	.then(v => {
-    	throw new Error("then里面抛出错误");	//返回新的Promise，会执行reject方法，进入catch
-	})
-    .catch(err => {
-        console.log(err.message); // then里面抛出的错误
-    })
-```
-
-
-
-#### eg：ajax请求
-
-```js
- //Ajax中成功使用resolve(data)，交给then处理;失败使用reject(err)，交给catch处理p.then().catch()
-        let p=new Promise((resolve,reject)=>{
-            $.get({
-                url:"data/user.json",
-                success:function(data){
-                    let {id,name}=data;
-                    console.log("用户信息"+id+" "+name);
-                    //将data传入then后续处理
-                    resolve(data)
-                },
-                error:function(err){
-                    reject(err)
-                }
-            })
-        }).then((data)=>{
-                $.get({
-                    url:`data/addr${data.id}.json`,
-                    success:function(data){
-                        let {code,addr}=data;
-                        console.log("地址信息"+code+" "+addr);
-                    },
-                    error:function(err){
-                        console.log(err);
-                    }
-                })
-        }).catch(()=>{
-            console.log("ajax出现错误了");
-        })
-```
-
-![image-20230112105130447](Vue_images/image-20230112105130447.png) 
-
-### 无限套娃(重点)
-
-> **`在then()方法中可以继续new Promise来无线套娃.then()往下掉方法`**
-
-```js
-let p = new Promise((resolve, reject) => { 
-            $.ajax({
-                url: "mock/user.json",
-                success: function (data) {
-                    resolve(data);
-                },
-                error: function (err) {
-                    reject(err);
-                }
-            });
-        }).then((obj) => { 
-            //继续new Promise往下无限套娃
-            return new Promise((resolve, reject) => {
-                $.ajax({
-                    url: `mock/user_corse_${obj.id}.json`,
-                    success: function (data) {
-                        resolve(data);
-                    },
-                    error: function (err) {
-                        reject(err)
-                    }
-                });
-            })
-        }).then((data) => { 
-            $.ajax({
-                url: `mock/corse_score_${data.id}.json`,
-                success: function (data) {
-                    console.log("查询课程得分成功:", data)
-                },
-                error: function (err) {
-                }
-            });
-        }).catch((err)=>{	//出问题交给catch处理
-            console.log(err)
-        })
-```
-
-
-
-#### 轻微封装ajax请求
-
-```js
- function get(url, data) { 
-            return new Promise((resolve, reject) => {
-                $.ajax({
-                    url: url,
-                    data: data,
-                    success: function (data) {
-                        resolve(data);
-                    },
-                    error: function (err) {
-                        reject(err)
-                    }
-                })
-            });
-        }
-
-
-	get("mock/user.json")
-            .then((data) => {
-                console.log("用户查询成功~~~:", data)
-                return get(`mock/user_corse_${data.id}.json`);
-            })
-            .then((data) => {
-                console.log("课程查询成功~~~:", data)
-                return get(`mock/corse_score_${data.id}.json`);
-            })
-            .then((data)=>{
-                console.log("课程成绩查询成功~~~:", data)
-            })
-            .catch((err)=>{ //失败的话catch
-                console.log("出现异常",err)
-            });
-```
-
-
-
-### async/await
-
-#### async
-
-> **被async修饰的函数，必然返回一个Promise对象**
->
-> * **如果函数正常执行，返回的是Promise.resolve(data)**
-> * **如果函数内部报错，返回是Promise.reject(error)**
-
-```JS
-async function fn() { 
-    return x 
-}
-// 等价于
-function fn() { 
-    return Promise.resolve(x) 
-}
-
-
-async function fn() { 
-    throw err 
-}
-//等价于
-function fn() { 
-    return Promise.reject(err) 
-}
-```
-
-
-
-#### await
-
-> **只能被写在async修饰的函数内部，等待指定Promise对象状态变成fulfilled /rejected后继续执行后续代码**
->
-> * **Promise 成功：取出resolve里面的返回值，继续往下执行；**
-> * **Promise 失败：直接在 await 这一行抛出异常（throw error），后面代码不再执行，需要`try/catch`捕获。**
-
-```js
-async function loadJson(url) { 
-  let response = await fetch(url); // 等待fetch方法拿到资源，解析里面的数据后继续往下执行
-
-  if (response.status == 200) {
-    let json = await response.json(); // 等待获取json()数据后，解析里面的数据继续往下执行
-    return json;					  //返回由Promise包裹的json对象，后续需要获取此数据，需要then方法或其它await
-  }
-
-  throw new Error(response.status); //如果上面有异常，直接返回由Promise包裹的reject
-}
-
-//调用
-loadJson('https://javascript.info/no-such-user.json').catch(alert); 
-```
-
-==注意：async、await适用于某一段逻辑，必须等异步操作完成之后，才允许继续往下执行（渲染页面、赋值、后续请求）==
-
-```js
-// js是解释型语言，把请求发送出去后会直接向下执行，此时请求可能还没完成，这时userRef.value赋值就是undefined
-const user=getById(id)
-userRef.value=user
-
-// 如果使用async、await配合，那么就必须等待请求完成后才会赋值，此时userRef.value就会得到真正的数据
-const user=await getById(id)
-userRef.value=user
-```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## export、import模块化(重点)
-
-> **在一个模块中export、import可以有多个（export 可以导出多个命名模块），export default仅有一个**
->
-> * **输出多个值、对象、方法，使用export，import时必须带上`{}`**
-> * **输出单个值、对象、方法，使用export default，import时不需要`{}`**
-> * **export default与普通的export最好不要同时使用**
-
-<font color=red>类似于java的导包功能</font>
-
-`user.js`
-
-```js
-var name = "eobard"
-var age = 22
-var add = (a, b) => a + b
-
-//export不仅可以导出对象，一切JS变量都可以导出。比如：基本类型变量、函数、数组、对象。
-export {name,age,add}
-```
-
-
-
-`fun.js`
-
-```js
-//导出utils的对象,里面包含一个方法
-export const utils = {
-    ouput(params) { 
-        console.log("hello",params);
-    }
-
-}
-
-//导出一个对象,导入的时候可以自定义名字
-export default {
-    printf(params) { 
-        console.log("hello2",params);
-    }
-}
-```
-
-
-
-`utils.js`
-
-> 一个公共的暴露的全局工具包，它将其它文件聚合并导出，后续只需要从utils导入对应名称即可
-
-```tsx
-// 将helpers.js里面的login/logout方法从工具类里面导出 
-export {login, logout} from './helpers.js';
-
-// 将默认导出重新导出为 User
-export {default as User} from './user.js';
-```
-
-
-
-
-
-`main.js`
-
-```js
-//导入user.js的name,age和add方法
-import {name,age,add} from './user.js'
-
-//导入fun.js的utils对象
-import utils from './fun.js'
-
-//导入fun.js的对象并起名为print
-import print from './fun.js'
-
-// 直接从工具类中导入多个其它包的方法
-import {login, logout,User} from './utils.js'
-
-console.log(name + " " + age);
-console.log(add(1, 3));
-console.log(utils.ouput("eobard"));
-console.log(print.printf("thawne"));
-```
-
-> **`注意:如果导出的时候没有用default关键字，则导入的时候必须和导出的变量名对应;只有用了default关键字，则导入时可以自定义名字`**
-
-
-
-
-
-
-
-
-
-# Vue2基础
-
-## 环境搭建
-
-### 简单方式
+#### 简单方式
 
 `1.导入vue.js`
 
@@ -656,7 +103,7 @@ console.log(print.printf("thawne"));
 
 `3.页面显示`
 
-![image-20211227202338174](Vue_images/image-20211227202338174.png) 
+![image-20211227202338174](./Vue_images/image-20211227202338174.png) 
 
 > **注意：在Vue对象里面调用全局变量属性时(如钩子函数、自定义函数)，都要用`this.全局属性名`来引用**
 
@@ -664,7 +111,7 @@ console.log(print.printf("thawne"));
 
 
 
-### npm方式
+#### npm方式
 
 1. 在vscode 创建英文名文件夹
 2. 通过终端初始化项目
@@ -706,7 +153,7 @@ npm install vue@2
     </script>
 ```
 
-![image-20230112123722282](Vue_images/image-20230112123722282.png) 
+![image-20230112123722282](./Vue_images/image-20230112123722282.png) 
 
 
 
@@ -716,9 +163,9 @@ npm install vue@2
 
 
 
-## 输出表达式
+### 输出表达式
 
-### {{xx}} 插值表达式输出
+#### {{xx}} 插值表达式输出
 
 > **插值表达式只能用于标签体里面，不能用于标签的属性值里面**
 
@@ -768,11 +215,11 @@ npm install vue@2
 
 `2.页面显示`
 
-![image-20211227202417690](Vue_images/image-20211227202417690.png) 
+![./image-20211227202417690](./Vue_images/image-20211227202417690.png) 
 
 
 
-### v-text输出纯文本
+#### v-text输出纯文本
 
 `1.页面代码`
 
@@ -817,11 +264,11 @@ npm install vue@2
 
 `2.页面显示`
 
-![image-20211227202521108](Vue_images/image-20211227202521108.png) 
+![image-20211227202521108](./Vue_images/image-20211227202521108.png) 
 
 
 
-### v-html输出标签
+#### v-html输出标签
 
 `1.页面代码`
 
@@ -866,13 +313,13 @@ npm install vue@2
 
 `2.页面显示`
 
-![image-20211227202612674](Vue_images/image-20211227202612674.png) 
+![image-20211227202612674](./Vue_images/image-20211227202612674.png) 
 
 
 
 
 
-### v-show元素显示与隐藏
+#### v-show元素显示与隐藏
 
 > **v-show只是改变了元素的display**
 
@@ -895,7 +342,7 @@ npm install vue@2
 </script>
 ```
 
-![image-20240620233607928](Vue_images/image-20240620233607928.png)
+![image-20240620233607928](./Vue_images/image-20240620233607928.png)
 
 
 
@@ -905,9 +352,9 @@ npm install vue@2
 
 
 
-### v-bind 或 :属性名 绑定属性
+#### v-bind 或 :属性名 绑定属性
 
-#### 简单绑定属性值
+##### 简单绑定属性值
 
 `1.页面代码`
 
@@ -940,11 +387,11 @@ npm install vue@2
 
 `2.页面显示`
 
-![image-20211228165333982](Vue_images/image-20211228165333982.png) 
+![image-20211228165333982](./Vue_images/image-20211228165333982.png) 
 
 
 
-#### 动态绑定属性值
+##### 动态绑定属性值
 
 `1.页面代码`
 
@@ -982,11 +429,11 @@ npm install vue@2
 
 `2.页面显示`
 
-![image-20230112181205296](Vue_images/image-20230112181205296.png) 
+![image-20230112181205296](./Vue_images/image-20230112181205296.png) 
 
 
 
-##### 属性叠加（重要）
+###### 属性叠加（重要）
 
 > **当元素默认有属性值的时候，可以通过绑定属性值进行属性值的追加**
 
@@ -1025,13 +472,13 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 * 当isCheck=false， isRed=true时
 
-![image-20240620232705842](Vue_images/image-20240620232705842.png)
+![image-20240620232705842](./Vue_images/image-20240620232705842.png)
 
 
 
 * 当isCheck=true， isRed=false时
 
-![image-20240620232812506](Vue_images/image-20240620232812506.png)
+![image-20240620232812506](./Vue_images/image-20240620232812506.png)
 
 
 
@@ -1039,9 +486,9 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 
 
-## 循环遍历
+### 循环遍历
 
-### 遍历数组
+#### 遍历数组
 
 `1.页面代码`
 
@@ -1073,7 +520,7 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 `2.页面显示`
 
-![image-20211227203018311](Vue_images/image-20211227203018311.png) 
+![./image-20211227203018311](./Vue_images/image-20211227203018311.png) 
 
 
 
@@ -1083,7 +530,7 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 
 
-###  遍历对象数组集合
+####  遍历对象数组集合
 
 `1.页面代码`
 
@@ -1131,13 +578,13 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 `2.页面结果`
 
-![image-20211227203246932](Vue_images/image-20211227203246932.png) 
+![./image-20211227203246932](./Vue_images/image-20211227203246932.png) 
 
 
 
 
 
-### 提高Vue渲染效率(重点)
+#### 提高Vue渲染效率(重点)
 
 ```html
 <!--	在for遍历的时候可以加上:key=“唯一属性值”来提高Vue渲染效率
@@ -1168,9 +615,9 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 
 
-## 判断条件
+### 判断条件
 
-### if、else
+#### if、else
 
 > **v-if是直接判断是否显示元素在页面中，与v-show不同，v-show改变的是display属性**
 
@@ -1204,7 +651,7 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 `2.页面显示`
 
-![image-20211227203648017](Vue_images/image-20211227203648017.png) 
+![./image-20211227203648017](./Vue_images/image-20211227203648017.png) 
 
 
 
@@ -1222,11 +669,9 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 
 
+### v-model双向模型绑定
 
-
-## v-model双向模型绑定
-
-### 输入框
+#### 输入框
 
 `1.页面代码`
 
@@ -1257,13 +702,13 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 `2.页面显示`
 
-![image-20211227204929089](Vue_images/image-20211227204929089.png) 
+![./image-20211227204929089](./Vue_images/image-20211227204929089.png) 
 
 
 
 
 
-### 多选框
+#### 多选框
 
 `1.页面代码`
 
@@ -1295,7 +740,7 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 `2.页面显示`
 
-![image-20230112182218446](Vue_images/image-20230112182218446.png)
+![./image-20230112182218446](./Vue_images/image-20230112182218446.png)
 
 
 
@@ -1305,9 +750,9 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 
 
-## 事件处理
+### 事件处理
 
-### v-on 或 @事件 绑定事件
+#### v-on 或 @事件 绑定事件
 
 `1.页面代码`
 
@@ -1353,7 +798,7 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 `2.页面显示`
 
-![image-20211227205509600](Vue_images/image-20211227205509600.png) 
+![image-20211227205509600](./Vue_images/image-20211227205509600.png) 
 
 
 
@@ -1377,13 +822,13 @@ import HelloWorld from "./components/HelloWorld.vue";
     </script>
 ```
 
-![image-20230112125030625](Vue_images/image-20230112125030625.png) ![image-20230112125040404](Vue_images/image-20230112125040404.png)
+![image-20230112125030625](./Vue_images/image-20230112125030625.png) ![image-20230112125040404](./Vue_images/image-20230112125040404.png)
 
 
 
 
 
-### 钩子函数
+#### 钩子函数
 
 ​				生命周期函数(钩子函数)：页面初始化立即加载
 
@@ -1410,7 +855,7 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 `2.页面显示`
 
-![image-20211228165605306](Vue_images/image-20211228165605306.png) 
+![image-20211228165605306](./Vue_images/image-20211228165605306.png) 
 
 
 
@@ -1418,13 +863,13 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 eg：初始化时调用其它函数
 
-![image-20211228165830058](Vue_images/image-20211228165830058.png) 
+![image-20211228165830058](./Vue_images/image-20211228165830058.png) 
 
 
 
 
 
-### computed计算属性
+#### computed计算属性
 
 > **某些数据变化时需要去做一些逻辑操作，用于类似于购物车数量增加的总价问题**
 
@@ -1463,13 +908,13 @@ eg：初始化时调用其它函数
 
 `2.页面结果`
 
-![image-20230113105642500](Vue_images/image-20230113105642500.png) 
+![image-20230113105642500](./Vue_images/image-20230113105642500.png) 
 
-![image-20230113105705780](Vue_images/image-20230113105705780.png) 
+![image-20230113105705780](./Vue_images/image-20230113105705780.png) 
 
 
 
-### watch监听器
+#### watch监听器
 
 > **用于类似于购物车商品数量不能小于1需求**
 
@@ -1535,19 +980,19 @@ eg：初始化时调用其它函数
 
 `2.页面结果`
 
-![image-20230113111230107](Vue_images/image-20230113111230107.png) 
+![image-20230113111230107](./Vue_images/image-20230113111230107.png) 
 
-![image-20230113111239860](Vue_images/image-20230113111239860.png) 
+![image-20230113111239860](./Vue_images/image-20230113111239860.png) 
 
-![image-20230113111251278](Vue_images/image-20230113111251278.png) 
-
-
+![image-20230113111251278](./Vue_images/image-20230113111251278.png) 
 
 
 
-### axios无刷新调用
 
-#### get请求
+
+#### axios无刷新调用
+
+##### get请求
 
 > **axios.get( url路径 ).then( response => {    //回调函数，请求成功后具体代码实现     }   )**
 
@@ -1571,15 +1016,15 @@ eg：初始化时调用其它函数
 
 `2.页面结果`
 
-![image-20211228180244373](Vue_images/image-20211228180244373.png) 
+![image-20211228180244373](./Vue_images/image-20211228180244373.png) 
 
 
 
 
 
-## 使用Vue脚手架进行开发
+### 使用Vue脚手架进行开发
 
-###  环境准备
+####  环境准备
 
 ```bash
 #全局安装webpack
@@ -1596,15 +1041,15 @@ vue init webpack 项目名
 
 
 
-### 信息填写
+#### 信息填写
 
-![image-20230115203442743](Vue_images/image-20230115203442743.png)
-
-
+![image-20230115203442743](./Vue_images/image-20230115203442743.png)
 
 
 
-### 运行项目
+
+
+#### 运行项目
 
 1. 进入对应的文件夹
 2. 运行项目
@@ -1615,15 +1060,15 @@ npm run dev
 
 3. 运行效果
 
-![image-20230115203659065](Vue_images/image-20230115203659065.png) 
+![image-20230115203659065](./Vue_images/image-20230115203659065.png) 
 
-![image-20230115204106916](Vue_images/image-20230115204106916.png) 
-
-
+![image-20230115204106916](./Vue_images/image-20230115204106916.png) 
 
 
 
-### 自定义路由组件
+
+
+#### 自定义路由组件
 
 1. 编写.vue文件
 
@@ -1700,7 +1145,7 @@ export default new Router({
 
 3. 运行项目测试
 
-![image-20230115211741415](Vue_images/image-20230115211741415.png)  
+![image-20230115211741415](./Vue_images/image-20230115211741415.png)  
 
 
 
@@ -1715,7 +1160,7 @@ export default new Router({
 
 
 
-### 自定义组件（重点）
+#### 自定义组件（重点）
 
 1. 编写抽取组件的公共部分.vue
 
@@ -1776,9 +1221,9 @@ export default new Router({
 
 
 
-## 整合ElementUI
+### 整合ElementUI
 
-### 环境准备
+#### 环境准备
 
 ```bash
 npm i element-ui
@@ -1797,7 +1242,7 @@ Vue.use(ElementUI);
 
 
 
-###  使用
+####  使用
 
 ```html
 <template>
@@ -1825,7 +1270,7 @@ export default {
 </script>
 ```
 
-![image-20230115215809164](Vue_images/image-20230115215809164.png) 
+![image-20230115215809164](./Vue_images/image-20230115215809164.png) 
 
 
 
@@ -1833,66 +1278,21 @@ export default {
 
 
 
-## 常用知识
-
-### 导入其它项目
-
-1. 首先将别人的项目复制到对应的工作区
-2. 删除里面的node_modules文件夹
-3. 在终端中输入命令npm install 重新安装即可
-4. 安装完成后直接运行
-
-
-
-###  动态获取后端请求地址
-
-> **在前端项目中，通常需要请求后端网关地址跳转不同的微服务中，而有些页面需要拿到请求后端的地址，我们如果在页面中写死url，网关地址一变，就需要把写死的url跟着变，所以可以在对应页面中，动态获取前端请求后端的url**
-
-![image-20230713105213613](Vue_images/image-20230713105213613.png)
-
-![image-20230713105319988](Vue_images/image-20230713105319988.png)
-
->  **使用`process.env.VUE_APP_BASE_API`即可动态获取请求路径**
-
-
-
-
-
-### Vue项目打包
-
-1. 首先需要更改生产环境中的后端请求路径
-
-![image-20230719122724413](Vue_images/image-20230719122724413.png)
-
-
-
-2. 执行打包
-
-> **dist就是打包后的文件，后期可以直接将该文件夹放入nginx的html文件夹中，启动nginx就可以访问**
-
-```bash
- npm run build:prod
-```
-
-![image-20230719122821336](Vue_images/image-20230719122821336.png)
-
-![image-20230719122949050](Vue_images/image-20230719122949050.png)
 
 
 
 
 
 
+## Vue3
 
-# VUE3
-
-## 在线vue项目编写
+### 在线vue项目编写
 
 https://vite.new/vue
 
 
 
-## 使用vite+vue3创建项目
+### 使用vite+vue3创建项目
 
 > **首先全局安装pnpm**
 
@@ -1908,25 +1308,25 @@ npm i pnpm -g
 pnpm create vite
 ```
 
-![image-20240620190111650](Vue_images/image-20240620190111650.png)
+![image-20240620190111650](./Vue_images/image-20240620190111650.png)
 
-![image-20240620190135340](Vue_images/image-20240620190135340.png)
+![image-20240620190135340](./Vue_images/image-20240620190135340.png)
 
-![image-20240620190207932](Vue_images/image-20240620190207932.png)
+![image-20240620190207932](./Vue_images/image-20240620190207932.png)
 
-![image-20240620190313085](Vue_images/image-20240620190313085.png)
+![image-20240620190313085](./Vue_images/image-20240620190313085.png)
 
-![image-20240620190346378](Vue_images/image-20240620190346378.png)
+![image-20240620190346378](./Vue_images/image-20240620190346378.png)
 
-![image-20240620190336587](Vue_images/image-20240620190336587.png)
-
-
+![image-20240620190336587](./Vue_images/image-20240620190336587.png)
 
 
 
-### 项目文件介绍
 
-![image-20240620192542595](Vue_images/image-20240620192542595.png) 
+
+#### 项目文件介绍
+
+![image-20240620192542595](./Vue_images/image-20240620192542595.png) 
 
 * **node_modules：第三方依赖的一个文件夹**
 * **public：公共资源**
@@ -1944,7 +1344,7 @@ pnpm create vite
 
 
 
-#### 端口号、文件映射路径配置
+##### 端口号、文件映射路径配置
 
 > **修改vite.config.js配置**
 
@@ -1977,7 +1377,7 @@ export default defineConfig({
 
 在vscode中直接使用v3p即可创建基本的结构
 
-![](./Vue_images/image-20241111203251007.png) 
+![1](./Vue_images/image-20241111203251007.png) 
 
 
 
@@ -1985,9 +1385,9 @@ export default defineConfig({
 
 
 
-## Options API、CompositionAPI
+### Options API、CompositionAPI
 
-### 选项式API
+#### 选项式API
 
 > 选项式 API 是 Vue 2 中的默认方式，将组件的数据、计算属性、方法、生命周期钩子等功能按照选项的形式进行组织，例如 `data`、`methods`、`computed`、`watch` 等。每个选项都有其特定的职责，把组件的逻辑分散在不同的选项中。
 
@@ -2041,7 +1441,7 @@ export default {
 
 
 
-### 组合式API
+#### 组合式API
 
 > 组合式API是 Vue.js 3.x 中引入的新特性，旨在解决选项式API在复杂组件中难以维护的问题。组合式API允许将组件的逻辑按照功能相关性进行组织，而不是按照选项分散组织（`将相关代码写在一起，不同于选项式API那种拆开的方式`）
 >
@@ -2049,7 +1449,7 @@ export default {
 
 
 
-#### vue 3.0的写法
+##### vue 3.0的写法
 
 ```vue
 <template>
@@ -2081,13 +1481,13 @@ export default {
 
 ![image-20240622223052954](./Vue_images/image-20240622223052954.png)
 
-##### 注意
+###### 注意
 
 > **需要被模板使用的数据和方法，需要return出去，如果不return出去却在模板上使用了，会在控制台报错**
 
 ![image-20240622223233424](./Vue_images/image-20240622223233424.png)
 
-![image-20240622223254847](./Vue_images/image-20240622223254847.png)
+![image-202406222232548471](./Vue_images/image-20240622223254847.png)
 
 
 
@@ -2095,7 +1495,7 @@ export default {
 
 
 
-#### vue 3.2的写法(重点)
+##### vue 3.2的写法(重点)
 
 > **在vue3.2中直接使用语法糖`<script setup>`即可，自动会被模板解包，不需要手动return**
 
@@ -2138,7 +1538,7 @@ export default {
 
 
 
-### 不使用setup语法糖模版（重点）
+#### 不使用setup语法糖模版（重点）
 
 ```vue
 <script>
@@ -2181,7 +1581,7 @@ export default {
 
 
 
-### setup语法糖的define方法
+#### setup语法糖的define方法
 
 * **defineProps：用于接收父组件传来的 props属性，等同于不使用语法糖的props属性**
 * **defineEmits：用于子组件触发事件并告知父组件，等同于不使用语法糖的context.emit属性**
@@ -2189,7 +1589,7 @@ export default {
 
 ​	
 
-#### defineProps
+##### defineProps
 
 ```vue
 <!--父组件-->
@@ -2226,15 +1626,15 @@ import { watch } from 'vue';
 </script>
 ```
 
-![image-20250902234610702](Vue_images/image-20250902234610702.png)
+![image-20250902234610702](./Vue_images/image-20250902234610702.png)
 
-![image-20250902234614488](Vue_images/image-20250902234614488.png)
-
-
+![image-20250902234614488](./Vue_images/image-20250902234614488.png)
 
 
 
-#### defineEmits
+
+
+##### defineEmits
 
 ```VUE
 <!--父组件-->
@@ -2274,13 +1674,13 @@ const sub = () => {
 </script>
 ```
 
-![image-20250902234645603](Vue_images/image-20250902234645603.png)
+![image-20250902234645603](./Vue_images/image-20250902234645603.png)
 
-![image-20250902234651652](Vue_images/image-20250902234651652.png)
+![image-20250902234651652](./Vue_images/image-20250902234651652.png)
 
 
 
-#### defineExpose
+##### defineExpose
 
 ```vue
 <!--父组件-->
@@ -2331,7 +1731,7 @@ const sub = () => {
 
 
 
-## 路由基本配置
+### 路由基本配置
 
 > **安装路由依赖**
 
@@ -2341,17 +1741,17 @@ pnpm install vue-router
 
 
 
-### 视图创建
+#### 视图创建
 
 1. 在src下创建views文件夹并创建对应页面文件
 
-![image-20240621172044602](Vue_images/image-20240621172044602.png)
+![image-20240621172044602](./Vue_images/image-20240621172044602.png)
 
 
 
 
 
-### 路由入口文件配置
+#### 路由入口文件配置
 
 2. 在src下创建router文件夹并创建路由入口文件index.js
 
@@ -2403,7 +1803,7 @@ export default router
 
 
 
-### Layout布局文件
+#### Layout布局文件
 
 3. 在src中创建layout文件夹并创建全局布局文件Layout.vue
 
@@ -2436,7 +1836,7 @@ import {routes} from "../router"
 
 
 
-### 根组件渲染Layout布局
+#### 根组件渲染Layout布局
 
 4. 在顶级根组件App.vue中渲染布局页面
 
@@ -2467,7 +1867,7 @@ import HelloWorld from "./components/HelloWorld.vue";
 
 
 
-### 路由引入
+#### 路由引入
 
 5. 在全局入口文件main.js中导入路由
 
@@ -2494,9 +1894,9 @@ app.mount('#app')
 
 
 
-![image-20240621173124728](Vue_images/image-20240621173124728.png)
+![image-20240621173124728](./Vue_images/image-20240621173124728.png)
 
-![image-20240621173137182](Vue_images/image-20240621173137182.png)
+![image-20240621173137182](./Vue_images/image-20240621173137182.png)
 
 > **默认显示用户页面**
 
@@ -2506,9 +1906,9 @@ app.mount('#app')
 
 
 
-## 响应式数据
+### 响应式数据
 
-### ref基本类型
+#### ref基本类型
 
 > **1. ref创建基本数据类型，ref创建的数据改变时会同步渲染视图，但简单数据不会（简单数据只能通过双向绑定v-model才可同步渲染视图）；2. 在模板中会自动解包ref的value属性，而不需要在模板中手动调用value属性；3. ref也可以创建引用类型的数据，它会自动解包成reactive类型**
 
@@ -2537,7 +1937,7 @@ app.mount('#app')
 </script>
 ```
 
-![image-20240625211329624](Vue_images/image-20240625211329624.png) ![image-20240625211335733](Vue_images/image-20240625211335733.png)![image-20240625211357731](Vue_images/image-20240625211357731.png)
+![image-20240625211329624](./Vue_images/image-20240625211329624.png) ![image-20240625211335733](./Vue_images/image-20240625211335733.png)![image-20240625211357731](./Vue_images/image-20240625211357731.png)
 
 
 
@@ -2549,7 +1949,7 @@ app.mount('#app')
 
 
 
-#### ref获取dom
+##### ref获取dom
 
 > **ref获取dom元素一定要等到页面挂载后才能拿到**
 
@@ -2578,13 +1978,13 @@ onMounted(()=>{
 </script>
 ```
 
-![image-20240625135422805](Vue_images/image-20240625135422805.png) 
+![image-20240625135422805](./Vue_images/image-20240625135422805.png) 
 
 
 
 
 
-#### ref使用父调子组件方法
+##### ref使用父调子组件方法
 
 ```vue
 <template>
@@ -2622,13 +2022,13 @@ defineExpose({
 </script>
 ```
 
-![image-20240625141307942](Vue_images/image-20240625141307942.png) 
+![image-20240625141307942](./Vue_images/image-20240625141307942.png) 
 
 
 
 
 
-### reactive引用类型
+#### reactive引用类型
 
 > **1. reactive创建引用类型的响应式数据，如对象、数组等，访问时直接使用对象.属性即可；2. 与vue2不同，当直接修改、删除reactive对象属性的时候模板也会更新；3. 当创建基本数据类型时控制台会有警告**
 
@@ -2664,19 +2064,17 @@ const num=reactive(1)
 </script>
 ```
 
-![image-20240625212416067](Vue_images/image-20240625212416067.png)
+![image-20240625212416067](./Vue_images/image-20240625212416067.png)
 
-![image-20240625212327674](Vue_images/image-20240625212327674.png)
+![image-20240625212327674](./Vue_images/image-20240625212327674.png)
 
-![image-20240625212335223](Vue_images/image-20240625212335223.png)
+![image-20240625212335223](./Vue_images/image-20240625212335223.png)
 
-![image-20240625212342955](Vue_images/image-20240625212342955.png)
+![image-20240625212342955](./Vue_images/image-20240625212342955.png)
 
-![image-20240625212349876](Vue_images/image-20240625212349876.png)
+![image-20240625212349876](./Vue_images/image-20240625212349876.png)
 
-![image-20240625212358250](Vue_images/image-20240625212358250.png)
-
-
+![image-20240625212358250](./Vue_images/image-20240625212358250.png)
 
 
 
@@ -2684,7 +2082,9 @@ const num=reactive(1)
 
 
 
-### reactive转为ref
+
+
+#### reactive转为ref
 
 > **转换为ref响应式的数据和原数据具备响应式链条（当reactive改变，ref也会改变；ref改变，reactive也改变）**
 
@@ -2720,19 +2120,19 @@ console.log(id.value+" "+name.value);
 </script>
 ```
 
-![image-20240625203833517](Vue_images/image-20240625203833517.png)
+![image-20240625203833517](./Vue_images/image-20240625203833517.png)
 
-![image-20240625203441732](Vue_images/image-20240625203441732.png) 
+![image-20240625203441732](./Vue_images/image-20240625203441732.png) 
 
-![image-20240625203500983](Vue_images/image-20240625203500983.png) 
+![image-20240625203500983](./Vue_images/image-20240625203500983.png) 
 
-![image-20240625203514281](Vue_images/image-20240625203514281.png) 
-
-
+![image-20240625203514281](./Vue_images/image-20240625203514281.png) 
 
 
 
-### reactive转为原始对象
+
+
+#### reactive转为原始对象
 
 ```vue
 <template>
@@ -2753,13 +2153,13 @@ console.log(p);
 </script>
 ```
 
-![image-20240626202731854](Vue_images/image-20240626202731854.png) 
+![image-20240626202731854](./Vue_images/image-20240626202731854.png) 
 
 
 
 
 
-## 计算属性computed
+### 计算属性computed
 
 > **当数据未发生变化时，计算属性会具备缓存功能，即后面再次访问相同的数据还是第一次经过计算属性得到的结果**
 
@@ -2793,19 +2193,19 @@ function doubleNum() {
 </script>
 ```
 
-![image-20240626204922362](Vue_images/image-20240626204922362.png)![image-20240626204914247](Vue_images/image-20240626204914247.png) 
+![image-20240626204922362](./Vue_images/image-20240626204922362.png)![image-20240626204914247](./Vue_images/image-20240626204914247.png) 
 
  
 
 
 
-## watch监听器
+### watch监听器
 
 > **watch监听到数据变化，立马执行回调函数里面的逻辑；watch监听的如果是响应式对象，内部会自动解包.value；即监听的数据要么是ref类型、要么是reactive类型、要么是 ()=>返回的类型（即非响应式对象(eg:props)则需要提供getter(eg:()=>... )）**
 
 
 
-### 监听单个值
+#### 监听单个值
 
 ```vue
 <template>
@@ -2846,17 +2246,17 @@ watch(
 </script>
 ```
 
-![image-20240627133100771](Vue_images/image-20240627133100771.png)
+![image-20240627133100771](./Vue_images/image-20240627133100771.png)
 
-![image-20240627133111874](Vue_images/image-20240627133111874.png)
+![image-20240627133111874](./Vue_images/image-20240627133111874.png)
 
-![image-20240627133116883](Vue_images/image-20240627133116883.png)
-
-
+![image-20240627133116883](./Vue_images/image-20240627133116883.png)
 
 
 
-### 监听多个值
+
+
+#### 监听多个值
 
 ```vue
 <template>
@@ -2885,17 +2285,17 @@ watch([num, () => person.id], (newVal, oldVal) => {
 </script>
 ```
 
-![image-20240627133221669](Vue_images/image-20240627133221669.png)
+![image-20240627133221669](./Vue_images/image-20240627133221669.png)
 
-![image-20240627133232503](Vue_images/image-20240627133232503.png)
+![image-20240627133232503](./Vue_images/image-20240627133232503.png)
 
-![image-20240627133227630](Vue_images/image-20240627133227630.png)
-
-
+![image-20240627133227630](./Vue_images/image-20240627133227630.png)
 
 
 
-### 立即执行监听
+
+
+#### 立即执行监听
 
 > **当立即执行监听的时候，num在生命周期开始时是undefined，但是当执行到const num = ref(10)时就发生了改变，所以执行了监听回调函数逻辑**
 
@@ -2932,11 +2332,11 @@ watch(
 </script>
 ```
 
-![image-20240627133333654](Vue_images/image-20240627133333654.png)
+![image-20240627133333654](./Vue_images/image-20240627133333654.png)
 
 
 
-### watchEffect副作用监听器
+#### watchEffect副作用监听器
 
 > **副作用监听器在初始化的时候就会执行回调函数里面的代码，如果回调函数里面有响应式数据发生变化，同样会再次执行监听，`与watch中的immediate立即执行一致`**
 
@@ -2962,9 +2362,9 @@ watchEffect(()=>{
 
 
 
-## 生命周期
+### 生命周期
 
-### **选项式API的写法（了解）**
+#### **选项式API的写法（了解）**
 
 ```vue
 <template>
@@ -2998,7 +2398,7 @@ export default {
 
 
 
-### **组合式API的写法（重点）**
+#### **组合式API的写法（重点）**
 
 > **组合式API的生命周期在选项式API前加了on，即onXxx（）命名**
 
@@ -3039,7 +2439,7 @@ onUpdated(() => {
 </script>
 ```
 
-![](./Vue_images/image-20241111201831246.png) 
+![12](./Vue_images/image-20241111201831246.png) 
 
 
 
@@ -3047,17 +2447,7 @@ onUpdated(() => {
 
 
 
-
-
-
-
-
-
-
-
-
-
-## 组件传值
+### 组件传值
 
 > **vue3默认引入defineEmits和defineProps，所以不用在页面import**
 
@@ -3069,9 +2459,9 @@ onUpdated(() => {
 
 
 
-### 父传子
+#### 父传子
 
-#### 示例1：全使用语法糖
+##### 示例1：全使用语法糖
 
 **父组件**
 
@@ -3116,13 +2506,13 @@ import { ref } from 'vue'
 </script>
 ```
 
-![image-20240620202551241](Vue_images/image-20240620202551241.png)
+![image-20240620202551241](./Vue_images/image-20240620202551241.png)
 
 
 
 
 
-#### 示例2：子组件不使用语法糖
+##### 示例2：子组件不使用语法糖
 
 ```vue
 <!--父组件:使用setup语法糖简略-->
@@ -3168,25 +2558,25 @@ export default {
 </script>
 ```
 
-![image-20250902233902846](Vue_images/image-20250902233902846.png)
+![image-20250902233902846](./Vue_images/image-20250902233902846.png)
 
-![image-20250902233910326](Vue_images/image-20250902233910326.png)
-
-
+![image-20250902233910326](./Vue_images/image-20250902233910326.png)
 
 
 
 
 
-#### FastCrud框架的局部组件传值
+
+
+##### FastCrud框架的局部组件传值
 
 **父组件**
 
-![image-20240705202418661](Vue_images/image-20240705202418661.png)
+![image-20240705202418661](./Vue_images/image-20240705202418661.png)
 
-![image-20240705202517429](Vue_images/image-20240705202517429.png) 
+![image-20240705202517429](./Vue_images/image-20240705202517429.png) 
 
-![image-20240705202531295](Vue_images/image-20240705202531295.png) 
+![image-20240705202531295](./Vue_images/image-20240705202531295.png) 
 
 
 
@@ -3194,23 +2584,23 @@ export default {
 
 **子组件**
 
-![image-20240705202632082](Vue_images/image-20240705202632082.png)
+![image-20240705202632082](./Vue_images/image-20240705202632082.png)
 
-![image-20240705202646400](Vue_images/image-20240705202646400.png) 
+![image-20240705202646400](./Vue_images/image-20240705202646400.png) 
 
 
 
 > **具体的监听代码写到setup里面**
 
-![image-20240705202714390](Vue_images/image-20240705202714390.png) 
+![image-20240705202714390](./Vue_images/image-20240705202714390.png) 
 
-![image-20240705202726160](Vue_images/image-20240705202726160.png) 
+![image-20240705202726160](./Vue_images/image-20240705202726160.png) 
 
 
 
 ##### 总结
 
-![image-20260509204228751](Vue_images/image-20260509204228751.png)
+![image-20260509204228751](./Vue_images/image-20260509204228751.png)
 
 
 
@@ -3220,9 +2610,9 @@ export default {
 
 
 
-### 子传父
+#### 子传父
 
-#### 示例1：全使用语法糖
+##### 示例1：全使用语法糖
 
 **子组件**
 
@@ -3290,17 +2680,17 @@ const getCount=(value)=>{
 </script>
 ```
 
-![image-20240620204022069](Vue_images/image-20240620204022069.png)
+![image-20240620204022069](./Vue_images/image-20240620204022069.png)
 
-![image-20240620204031930](Vue_images/image-20240620204031930.png)
-
-
+![image-20240620204031930](./Vue_images/image-20240620204031930.png)
 
 
 
 
 
-#### 示例2：子组件不使用语法糖
+
+
+##### 示例2：子组件不使用语法糖
 
 ```vue
 <!--父组件:使用setup语法糖简略-->
@@ -3367,7 +2757,7 @@ export default {
 
 
 
-### expose和attrs
+#### expose和attrs
 
 ```vue
 <!--父组件:使用setup语法糖简略-->
@@ -3447,25 +2837,25 @@ export default {
 </script>
 ```
 
-![image-20250902234436746](Vue_images/image-20250902234436746.png)
+![image-20250902234436746](./Vue_images/image-20250902234436746.png)
 
-![image-20250902234441757](Vue_images/image-20250902234441757.png)
-
-
+![image-20250902234441757](./Vue_images/image-20250902234441757.png)
 
 
 
 
 
-### v-model父子组件双向绑定
-
-![image-20241111212021189](Vue_images/image-20241111212021189.png)
 
 
+#### v-model父子组件双向绑定
+
+![image-20241111212021189](./Vue_images/image-20241111212021189.png)
 
 
 
-#### modelValue和update:modelValue（了解）
+
+
+##### modelValue和update:modelValue（了解）
 
 **父组件**
 
@@ -3515,7 +2905,7 @@ function changeMsg(){
 </script>
 ```
 
-![](./Vue_images/image-20241111212149948.png) ![](./Vue_images/image-20241111212200508.png)
+![11](./Vue_images/image-20241111212149948.png) ![22](./Vue_images/image-20241111212200508.png)
 
 > **上面这种方式不够灵活，命名固定不可修改**
 
@@ -3525,7 +2915,7 @@ function changeMsg(){
 
 
 
-#### 自定义v-model 属性名
+##### 自定义v-model 属性名
 
 **父组件**
 
@@ -3571,12 +2961,12 @@ function changeMsg(){
 </script>
 ```
 
-![](Vue_images/image-20241111213046996.png)![image-20241111213023051](Vue_images/image-20241111213023051.png)
+![2024111121304](./Vue_images/image-20241111213046996.png)![image-20241111213023051](./Vue_images/image-20241111213023051.png)
 
 
 
 
 
-### TODO:
+## TODO:
 
 目前看到了：[23-实现选项卡_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV1bh4y1b7hq?spm_id_from=333.788.videopod.sections&vd_source=6ce2a6eb6cbcb840f00c1778af71ce3c)
